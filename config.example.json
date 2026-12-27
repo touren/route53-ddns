@@ -1,0 +1,41 @@
+{
+  "poll_interval_seconds": 300,
+  "failure_threshold": 3,
+  "live_updates": false,
+  "state_file": "./.local/state.json",
+  "aws_credentials": {
+    "provider": "macos-keychain",
+    "service": "route53-ddns",
+    "access_key_id_account": "daemon-access-key-id",
+    "secret_access_key_account": "daemon-secret-access-key",
+    "keychain_path": "/Library/Keychains/System.keychain",
+    "reader_path": "/Library/Application Support/Route53DDNS/keychain-reader"
+  },
+  "ip_check_urls": [
+    "https://api.ipify.org",
+    "https://checkip.amazonaws.com"
+  ],
+  "notifications": {
+    "provider": "ntfy",
+    "enabled": false,
+    "server_url": "https://ntfy.sh",
+    "topic": "replace-with-your-topic"
+  },
+  "targets": [
+    {
+      "name": "host.example.com.",
+      "hosted_zone_id": "ZREPLACEWITHHOSTEDZONEID",
+      "type": "A",
+      "ttl": 60
+    }
+  ],
+  "network_guard": {
+    "enabled": false,
+    "allowed_gateways": [
+      {
+        "ipv4": "192.0.2.1",
+        "mac": "02:00:00:00:00:01"
+      }
+    ]
+  }
+}
